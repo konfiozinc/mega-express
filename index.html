@@ -112,7 +112,7 @@
         <div class="badge-verificado" title="Perfil verificado"><i class="fa-solid fa-check" aria-hidden="true"></i></div>
       </div>
       <h1 id="portada-nombre">Mega Express Soluciones</h1>
-      <p class="profesion" id="portada-profesion">Internet Fibra Óptica · Planes desde $50.000</p>
+      <p class="profesion" id="portada-profesion">Servicio de internet. Planes desde $50.000</p>
       <p class="tagline" id="portada-tagline">Fibra óptica simétrica por $50.000 COP/mes, sin estudio de crédito</p>
       <div class="badge-disponible"><span class="dot"></span> Disponible para atenderte</div>
     </header>
@@ -124,6 +124,35 @@
       <div class="acciones-secundarias">
         <button class="btn-secundario" data-action="guardar"><i class="fa-solid fa-address-card" aria-hidden="true"></i> Guardar contacto</button>
         <button class="btn-secundario" data-action="compartir"><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Compartir / QR</button>
+      </div>
+    </section>
+
+    <!-- CONTACTO POR QR: los dos códigos de la tarjeta física.
+         Destinos ORIGINALES leídos de las fotos por el SEO Director (9-dic-2026),
+         verificados HTTP 200 y comprobados decodificando los QR generados:
+           QR 1 -> https://wa.me/qr/E3JWXSRTGZYKC1
+           QR 2 -> https://wa.me/message/23ZFTCQMXDVYG1?src=qr
+         Las imágenes de assets/qr/ se generan con docs/misiones/MEGA-EXPRESS/3-generar-qr.py
+         y se verifica que decodifican a esos mismos destinos (4-verificar-qr.mjs). -->
+    <section class="qr-contacto" id="qr" aria-labelledby="qr-titulo">
+      <h2 class="seccion-titulo" id="qr-titulo">Contacto directo</h2>
+      <p class="qr-llamada">ESCANEA Y CONTÁCTANOS AL INSTANTE</p>
+      <div class="qr-par">
+        <figure class="qr-item">
+          <img src="assets/qr/qr1-wa-me-qr.svg" alt="Código QR 1 de WhatsApp de Mega Express" width="640" height="640" decoding="async">
+          <figcaption>WhatsApp</figcaption>
+          <a class="qr-enlace" href="https://wa.me/qr/E3JWXSRTGZYKC1" target="_blank" rel="noopener noreferrer" aria-label="Abrir el QR 1 de WhatsApp sin cámara"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Abrir sin cámara</a>
+        </figure>
+        <figure class="qr-item">
+          <img src="assets/qr/qr2-wa-me-message.svg" alt="Código QR 2 de WhatsApp de Mega Express" width="640" height="640" decoding="async">
+          <figcaption>WhatsApp</figcaption>
+          <a class="qr-enlace" href="https://wa.me/message/23ZFTCQMXDVYG1?src=qr" target="_blank" rel="noopener noreferrer" aria-label="Abrir el QR 2 de WhatsApp sin cámara"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Abrir sin cámara</a>
+        </figure>
+      </div>
+      <p class="qr-nota">Apunta la cámara del teléfono al código y el chat se abre al instante. Los dos códigos están activos: usa el que te resulte más cómodo.</p>
+      <div class="qr-numeros">
+        <a class="chip-mapa" href="tel:+573007098778"><i class="fa-solid fa-phone" aria-hidden="true"></i> +57 300 7098778</a>
+        <a class="chip-mapa" href="https://wa.me/573007098778?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20internet%20de%20Mega%20Express" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Escribir al WhatsApp</a>
       </div>
     </section>
 
@@ -152,6 +181,13 @@
         <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Consultar disponibilidad por WhatsApp
       </a>
       <p class="planes-nota">Precios mensuales en pesos colombianos. La disponibilidad de cada plan depende de la cobertura en tu sector.</p>
+    </section>
+
+    <!-- COBERTURA (se pinta desde CONFIG.cobertura en scripts.js) -->
+    <section class="cobertura" id="cobertura" aria-labelledby="cobertura-titulo">
+      <h2 class="seccion-titulo" id="cobertura-titulo">Cobertura</h2>
+      <p class="cobertura-texto" id="cobertura-texto"></p>
+      <div class="cobertura-zonas" id="cobertura-zonas"></div>
     </section>
 
     <!-- HORARIOS -->

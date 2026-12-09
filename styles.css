@@ -275,4 +275,46 @@
     .pie-links{margin-top:6px; font-size:10.5px; opacity:.9;}
     .pie-links a{color:var(--c-secondary);}
 
+    /* ── Contacto por QR (los dos códigos de la tarjeta física) ─────────────
+       Los QR se muestran grandes, sobre blanco y sin filtros: cualquier escala,
+       sombra o recorte reduciría la legibilidad del código. */
+    .qr-contacto{padding:var(--space-4) var(--space-5) 0;}
+    .qr-llamada{
+      margin:0 0 var(--space-3); text-align:center;
+      font-family:var(--font-display); font-size:12px; font-weight:800;
+      letter-spacing:.06em; color:var(--c-primary);
+      background:var(--c-accent); border:1px dashed var(--c-primary);
+      border-radius:var(--radius-sm); padding:9px 10px;
+    }
+    /* La tarjeta mide 420 px de ancho: dos QR en paralelo se quedaban en 158 px.
+       Se apilan para que salgan grandes y se puedan escanear desde otro teléfono. */
+    .qr-par{display:grid; grid-template-columns:1fr; gap:12px;}
+    .qr-item{
+      margin:0; display:flex; flex-direction:column; align-items:center; gap:8px;
+      background:var(--c-surface); border:1px solid #e2e8f0; border-radius:var(--radius-md);
+      padding:14px 12px; text-align:center;
+    }
+    .qr-item img{
+      width:100%; max-width:320px; height:auto; aspect-ratio:1/1;
+      background:#fff; border-radius:6px; display:block;
+    }
+    .qr-item figcaption{font-size:11.5px; font-weight:700; color:var(--c-primary); line-height:1.3;}
+    .qr-enlace{
+      font-size:11px; font-weight:600; color:var(--c-text-mute);
+      text-decoration:underline; text-underline-offset:2px;
+    }
+    .qr-enlace:hover{color:var(--c-primary);}
+    .qr-nota{font-size:11.5px; color:var(--c-text-mute); line-height:1.5; margin-top:var(--space-3);}
+    .qr-numeros{display:flex; flex-wrap:wrap; gap:8px; margin-top:var(--space-3);}
+    .qr-numeros .chip-mapa{margin-top:0;}
+
+    /* ── Cobertura ─────────────────────────────────────────────────────────── */
+    .cobertura{padding:var(--space-4) var(--space-5) 0;}
+    .cobertura-texto{font-size:13px; color:var(--c-text-mute); line-height:1.6;}
+    .cobertura-zonas{margin-top:var(--space-3);}
+
+    @media (max-width:380px){
+      .qr-item img{max-width:260px;}
+    }
+
     :focus-visible{outline:2px solid var(--c-secondary); outline-offset:2px; border-radius:4px;}

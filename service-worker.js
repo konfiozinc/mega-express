@@ -1,5 +1,7 @@
 /* Service worker — Mega Express */
-const CACHE = 'mega-express-v1';
+/* v2 (9-dic-2026): cambian la tarjeta (sección de QR y cobertura), styles.css y scripts.js.
+   Sin subir la versión, quien ya tuviera la tarjeta instalada seguiría viendo la copia vieja. */
+const CACHE = 'mega-express-v2';
 const PRECACHE = [
   './',
   './index.html',
@@ -7,6 +9,8 @@ const PRECACHE = [
   './scripts.js',
   './manifest.json',
   './og-image.jpg',
+  './assets/qr/qr1-wa-me-qr.svg',
+  './assets/qr/qr2-wa-me-message.svg',
   './icons/favicon-64.png',
   './icons/icon-192.png',
   './icons/icon-512.png',

@@ -11,7 +11,7 @@ const CONFIG = {
     // Nombre legal confirmado por el cliente: MEGA EXPRESS soluciones s.a.s.
     // Se usa en la ficha de contacto (vCard) y en los datos estructurados.
     nombreCompleto: "Mega Express Soluciones",
-    profesion: "Internet Fibra Óptica · Planes desde $50.000",
+    profesion: "Servicio de internet. Planes desde $50.000",
     tagline: "Fibra óptica simétrica con 5 planes desde $50.000 COP/mes. Sin estudio de crédito, apto para reportados y para cualquier nacionalidad.",
     disponible: true,
     verificado: true
@@ -26,7 +26,14 @@ const CONFIG = {
     telefonoE164: "+573007098778",
     whatsapp: "573007098778",
     mensajeWhatsapp: "Hola, quiero información sobre el internet de Mega Express",
-    email: "megaexpres83@gmail.com"
+    email: "megaexpres83@gmail.com",
+    /* Los dos códigos QR de la tarjeta física. Destinos ORIGINALES leídos de las fotos
+       por el SEO Director (9-dic-2026); los dos responden HTTP 200. No sustituir.
+       Ojo: el del mensaje lleva «?src=qr», tal como está impreso. */
+    qr: {
+      codigo:  "https://wa.me/qr/E3JWXSRTGZYKC1",
+      mensaje: "https://wa.me/message/23ZFTCQMXDVYG1?src=qr"
+    }
   },
   urlTarjeta: window.location.href,
 
@@ -188,6 +195,16 @@ const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>
   CONFIG.cobertura.zonas.forEach(z => {
     chips.insertAdjacentHTML('beforeend', `<span class="chip">${esc(z)}</span>`);
   });
+
+  /* ── Cobertura en el cuerpo de la tarjeta (además del modal de Información) ── */
+  const coberturaTexto = $('#cobertura-texto');
+  const coberturaZonas = $('#cobertura-zonas');
+  if (coberturaTexto) coberturaTexto.textContent = CONFIG.cobertura.texto;
+  if (coberturaZonas) {
+    CONFIG.cobertura.zonas.forEach(z => {
+      coberturaZonas.insertAdjacentHTML('beforeend', `<span class="chip">${esc(z)}</span>`);
+    });
+  }
 
   /* ── Redes: solo se muestran si hay enlace real ── */
   const redesRow = $('#redes-row');
